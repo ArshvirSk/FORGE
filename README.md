@@ -18,7 +18,18 @@ Lifting progress and side-project progress fail for the same reason: nobody wrot
 
 ## Screenshots
 
-Not included. Running the app needs the Expo toolchain (`npx expo start --web` or a device/emulator) plus a Gemini key for the AI screens, which was outside this audit's time budget; no images are substituted.
+Captured from `npx expo start --web` (Expo SDK 54 via react-native-web) in a 1440×900 browser viewport. No Gemini key was needed for these screens.
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/01-home.png) | ![Gym](docs/screenshots/02-gym.png) |
+| Home: focus and fitness cards, today's tasks, morning greeting. | The Gym tab: templates, live session, history and personal records. |
+| ![Focus session](docs/screenshots/03-focus.png) | ![Pulse](docs/screenshots/04-pulse.png) |
+| A focus session with 15/25/45/60-minute presets and a start control. | Pulse: weekly focus and training totals with trend charts. |
+
+These are **fresh-install states**. FORGE keeps all state in AsyncStorage, so every counter reads zero until you log a task, workout or session; the Projects and Daily Log tabs are empty-state screens for the same reason and are not pictured.
+
+Web support needed `react-dom`, `react-native-web` and `@expo/metro-runtime`, which the `web` script required but `package.json` did not list; they are added here so `npm run web` works from a clean clone.
 
 ## Features
 
